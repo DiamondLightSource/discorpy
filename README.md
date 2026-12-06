@@ -25,6 +25,8 @@ and direct computation. This makes the software a practical tool for a wide rang
 
 **Author and maintainer:** Nghia Vo, *NSLS-II, Brookhaven National Laboratory, US; Diamond Light Source, UK.*
 
+**Note:** Discorpy has been moved to a new GitHub organisation (https://github.com/discorpy) as of 5 December 2026 for long-term maintenance.
+
 Features
 ========
 - The [polynomial model](https://discorpy.readthedocs.io/en/latest/tutorials/methods.html#calculating-coefficients-of-a-polynomial-model-for-radial-distortion-correction) 

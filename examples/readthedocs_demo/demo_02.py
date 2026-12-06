@@ -7,7 +7,7 @@ import discorpy.post.postprocessing as post
 
 # Initial parameters
 file_path = "../../data/dot_pattern_02.jpg"
-output_base = "E:/output_demo_02/"
+output_base = "D:/output_demo_02/"
 num_coef = 5  # Number of polynomial coefficients
 mat0 = losa.load_image(file_path)  # Load image
 (height, width) = mat0.shape

@@ -46,12 +46,22 @@ losa.save_residual_plot(output_base + "/hor_residual_before_correction.png",
 losa.save_residual_plot(output_base + "/ver_residual_before_correction.png",
                       list_ver_data, height, width)
 
-# Optional: correct perspective effect. Only available from Discorpy 1.4
-# list_hor_lines, list_ver_lines = proc.regenerate_grid_points_parabola(
-#                      list_hor_lines, list_ver_lines, perspective=True)
+perspective = False
+if perspective is True:
+    try:
+        # Find center of distortion
+        xcenter, ycenter = proc.find_center_based_vanishing_points_iteration(
+            list_hor_lines, list_ver_lines, iteration=2)
+        print(f"Center of distortion: X-center {xcenter}. Y-center {ycenter}")
+        # Correct perspective distortion
+        list_hor_lines, list_ver_lines = proc.correct_perspective_effect(
+            list_hor_lines, list_ver_lines, xcenter, ycenter)
+    except AttributeError:
+        raise ValueError(
+            "Robust perspective correction only available from Discorpy 1.7!!!")
+if not perspective:
+    (xcenter, ycenter) = proc.find_cod_coarse(list_hor_lines, list_ver_lines)
 
-# Calculate the center of distortion
-(xcenter, ycenter) = proc.find_cod_coarse(list_hor_lines, list_ver_lines)
 # Calculate coefficients of the correction model
 list_fact = proc.calc_coef_backward(list_hor_lines, list_ver_lines,
                                     xcenter, ycenter, num_coef)

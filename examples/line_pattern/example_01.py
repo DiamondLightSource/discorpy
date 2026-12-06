@@ -51,9 +51,20 @@ list_ver_lines = prep.remove_residual_dots_ver(list_ver_lines, slope_ver, 2.0)
 
 
 print("5-> Correct perspective effect !!!!")
-# Optional: correct perspective effect.
-list_hor_lines, list_ver_lines = proc.regenerate_grid_points_parabola(
-    list_hor_lines, list_ver_lines, perspective=True)
+perspective = True
+
+if perspective is True:
+    try:
+        # Find center of distortion
+        xcenter, ycenter = proc.find_center_based_vanishing_points_iteration(
+            list_hor_lines, list_ver_lines, iteration=2)
+        print(f"Center of distortion: X-center {xcenter}. Y-center {ycenter}")
+        # Correct perspective distortion
+        list_hor_lines, list_ver_lines = proc.correct_perspective_effect(
+            list_hor_lines, list_ver_lines, xcenter, ycenter)
+    except AttributeError:
+        raise ValueError(
+            "Robust perspective correction only available from Discorpy 1.7!!!")
 losa.save_plot_image(output_base + "/hor_lines.png", list_hor_lines, height, width)
 losa.save_plot_image(output_base + "/ver_lines.png", list_ver_lines, height, width)
 
@@ -66,8 +77,9 @@ losa.save_residual_plot(output_base + "/residual_vertical_points_before.png",
                       list_ver_data, height, width)
 
 print("6-> Calculate the centre of distortion !!!!")
-(xcenter, ycenter) = proc.find_cod_coarse(list_hor_lines, list_ver_lines)
-print("   X-center: {0}, Y-center: {1}".format(xcenter, ycenter))
+if not perspective:
+    (xcenter, ycenter) = proc.find_cod_coarse(list_hor_lines, list_ver_lines)
+    print("   X-center: {0}, Y-center: {1}".format(xcenter, ycenter))
 
 print("7-> Calculate radial distortion coefficients !!!!")
 list_fact = proc.calc_coef_backward(list_hor_lines, list_ver_lines, xcenter, ycenter, num_coef)
